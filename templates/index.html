@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Bash-Befehle ausführen</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Bash-Befehle ausführen</h1>
+    <div class="container">
+        <div class="sidebar">
+            <strong>Befehle</strong>
+            <ul id="commands" class="commands-list"></ul>
+            <div class="add-row">
+                <input id="new-name" class="name" type="text" placeholder="Name">
+                <input id="new-command" type="text" placeholder="Befehl...">
+                <button onclick="addCommand()">+</button>
+            </div>
+        </div>
+        <div class="main">
+            <div class="main-content">
+                <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+                    <label for="command-edit">Befehl bearbeiten/ausführen:</label>
+                    <textarea id="command-edit"></textarea>
+                    <button class="run-btn" onclick="runCommand()">OK</button>
+                    <div class="terminal" id="output" style="margin-top:1.2em;">Terminal bereit.</div>
+                </div>
+                <div class="video-box">
+                    <strong>Live-Stream:</strong><br>
+                    <img src="/video_feed" alt="Video-Stream" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

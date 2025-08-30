@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Starte Kamera",
+    "command": "/home/ag/start_cam.sh start:mirror"
+  },
+  {
+    "name": "Kamera stoppen",
+    "command": "pkill -f 'gphoto2 --stdout --capture-movie'"
+  },
+  {
+    "name": "Aperture?",
+    "command": "gphoto2 --get-config /main/capturesettings/aperture"
+  },
+  {
+    "name": "Blende 4",
+    "command": "gphoto2 --set-config /main/capturesettings/aperture=3"
+  },
+  {
+    "name": "Blende 5.6",
+    "command": "gphoto2 --set-config /main/capturesettings/aperture=6"
+  },
+  {
+    "name": "Blende 10",
+    "command": "gphoto2 --set-config /main/capturesettings/aperture=11"
+  },
+  {
+    "name": "ISO?",
+    "command": "gphoto2 --get-config /main/imgsettings/iso"
+  },
+  {
+    "name": "ISO = Auto",
+    "command": "gphoto2 --set-config /main/imgsettings/iso=0"
+  },
+  {
+    "name": "ISO = 800",
+    "command": "gphoto2 --set-config /main/imgsettings/iso=4"
+  },
+  {
+    "name": "Testausgabe",
+    "command": "echo 'Hello World'"
+  }
+]
