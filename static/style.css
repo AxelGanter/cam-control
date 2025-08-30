@@ -159,6 +159,28 @@ h1 { color: var(--accent); margin: 1.2em 0 0.5em 2em; font-weight: 600; letter-s
     margin-top: 0.3em;
     box-shadow: 0 1px 6px #0003;
 }
+/* Fokus-Canvas Vorschau */
+.focus-preview {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    border-radius: 8px;
+    height: 360px;
+    margin-top: 0.3em;
+    position: relative;
+}
+.focus-preview canvas {
+    display: block;
+    background: #000;
+    border-radius: 8px;
+    width: 640px;
+    height: 360px;
+    box-shadow: 0 1px 6px #0003;
+}
 label { color: var(--text-dim); margin-bottom: 0.2em; }
 textarea {
     width: 100%;

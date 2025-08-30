@@ -12,6 +12,10 @@
     "command": "gphoto2 --get-config /main/capturesettings/aperture"
   },
   {
+    "name": "Blende 2.8 (offen)",
+    "command": "gphoto2 --set-config /main/capturesettings/aperture=0"
+  },
+  {
     "name": "Blende 4",
     "command": "gphoto2 --set-config /main/capturesettings/aperture=3"
   },

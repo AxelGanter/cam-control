@@ -26,12 +26,21 @@
                     <div class="terminal" id="output" style="margin-top:1.2em;">Terminal bereit.</div>
                 </div>
                 <div class="video-box">
-                    <strong>Live-Stream:</strong><br>
-                    <img src="/video_feed" alt="Video-Stream" onerror="this.style.display='none'">
+                    <strong>Live-Stream (WebRTC):</strong><br>
+                    <video id="webrtc-video" autoplay playsinline muted style="width:100%; border-radius:8px; background:#000; min-height:120px; display:block;"></video>
+                    <div style="margin-top:1.2em;"></div>
+                    <strong>Schärfe-Vorschau (Mitte, 100%):</strong><br>
+                    <div class="focus-preview">
+                        <canvas id="focus-canvas" width="640" height="360"></canvas>
+                    </div>
+                </div>
                 </div>
             </div>
         </div>
     </div>
+    <link rel="stylesheet" href="/static/style.css">
     <script src="/static/app.js"></script>
+    <script src="/static/webrtc-view.js"></script>
+    <script src="/static/focus-canvas.js"></script>
 </body>
 </html>
