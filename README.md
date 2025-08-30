@@ -1,67 +1,96 @@
-# WebRTC mit Python (aiortc) und Browser – Komponenten & Ablauf
 
-## Komponenten
+# cam-control: WebRTC-Video-Streaming mit Python und Browser
 
-1. **Python-Backend (aiortc, aiohttp):**
-   - Stellt einen WebRTC-Signalisierungsserver bereit (z.B. REST-Endpoint `/offer`).
-   - Erzeugt einen Video-Track (z.B. Dummy-Testbild oder Kamera via OpenCV).
-   - Verwaltet die WebRTC PeerConnection und sendet Videoframes als RTP-Stream.
+## Funktion
 
-2. **Browser-Frontend (JavaScript, HTML):**
-   - Erstellt eine RTCPeerConnection.
-   - Fordert einen Video-Track (meist per `addTransceiver('video', {direction: 'recvonly'})`).
-   - Sendet ein SDP-Offer an das Python-Backend (z.B. per fetch/POST).
-   - Setzt die empfangene SDP-Answer als Remote Description.
-   - Bindet den empfangenen MediaStream an ein `<video>`-Element.
+Dieses Projekt streamt einen Live-Video-Feed (z.B. von einer Kamera wie `/dev/video6`) per WebRTC von einem Python-Backend (aiortc, aiohttp) an ein Browser-Frontend.  
+Das Frontend zeigt das Video direkt an und bietet eine separate, gezoomte Vorschau (z.B. für Fokus/Schärfe).
 
-3. **Signalisierung (HTTP, REST):**
-   - Austausch von SDP-Offer/Answer und ICE-Kandidaten zwischen Browser und Python-Server.
+**Features:**
+- WebRTC-Streaming von Kamera oder Dummy-Quelle
+- Steuerung und Befehlsausführung über das Web-Frontend
+- Live-Video und 200%-Zoom-Vorschau im Browser
 
 ---
 
-## Ablauf (Schritt für Schritt)
+## Installation
 
-1. **Browser-Initialisierung:**
-   - Browser erstellt eine RTCPeerConnection.
-   - Fügt einen Video-Transceiver im Modus `recvonly` hinzu (will nur empfangen).
-   - Erstellt ein SDP-Offer (`createOffer()`), setzt es als Local Description.
+### Voraussetzungen
 
-2. **Signalisierung:**
-   - Browser sendet das SDP-Offer (meist per HTTP POST) an das Python-Backend (`/offer`).
+- Python 3.8+
+- Linux (für Kamera-Zugriff via `/dev/video*`)
+- Node.js (nur für Entwicklung, nicht zwingend für Betrieb)
+- Empfohlene Pakete: `aiortc`, `aiohttp`, `opencv-python`, `numpy`, `av`
 
-3. **Backend-Verarbeitung:**
-   - Python-Server empfängt das Offer, erstellt eine RTCPeerConnection.
-   - Fügt einen Video-Track hinzu (z.B. DummyVideoStreamTrack oder Kamera).
-   - Setzt das empfangene Offer als Remote Description.
-   - Erstellt eine SDP-Answer (`createAnswer()`), setzt sie als Local Description.
-   - Sendet die SDP-Answer als HTTP-Response zurück an den Browser.
+### Setup
 
-4. **Verbindungsaufbau:**
-   - Browser setzt die empfangene SDP-Answer als Remote Description.
-   - ICE-Kandidaten werden automatisch ausgetauscht (meist im SDP enthalten oder separat per Trickle ICE).
+1. **Repository klonen**
+   ```bash
+   git clone <REPO-URL>
+   cd cam-control
+   ```
 
-5. **Medienübertragung:**
-   - Der Python-Server erzeugt Videoframes (z.B. Dummy-Testbild) in der Methode `recv()` des VideoStreamTrack.
-   - aiortc kodiert und sendet die Frames als RTP über die PeerConnection.
-   - Der Browser empfängt den Stream, der Track wird im `ontrack`-Event ausgeliefert.
-   - Das Video-Element zeigt den Stream an (`video.srcObject = event.streams[0]`).
+2. **Python-Umgebung anlegen**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. **Abhängigkeiten installieren**
+   ```bash
+   pip install aiortc aiohttp opencv-python numpy av
+   ```
+
+4. **(Optional) Frontend-Abhängigkeiten installieren**
+   Falls du das Frontend weiterentwickeln willst:
+   ```bash
+   cd static
+   npm install
+   cd ..
+   ```
 
 ---
 
-## Visualisierung
+## Start
 
-```
-[Browser] --(SDP Offer)--> [Python-Backend]
-[Browser] <--(SDP Answer)-- [Python-Backend]
-[Browser] <--(RTP Video)-- [Python-Backend]
-```
+1. **Kamera anschließen**  
+   Stelle sicher, dass deine Kamera als `/dev/video6` (oder passe den Pfad in `webrtc_server.py` an) verfügbar ist.
 
-- **SDP**: Session Description Protocol, beschreibt die Medien- und Verbindungsparameter.
-- **ICE**: Interactive Connectivity Establishment, sorgt für NAT/Firewall-Durchdringung.
-- **RTP**: Real-time Transport Protocol, transportiert die Videodaten.
+2. **Backend starten**
+   ```bash
+   source .venv/bin/activate
+   python webrtc_server.py
+   ```
+   Der Server läuft standardmäßig auf Port 8080.
+
+3. **Frontend öffnen**  
+   Öffne im Browser:  
+   ```
+   http://localhost:8080/
+   ```
 
 ---
 
 ## Hinweise
-- Die Methode `recv()` im Python-Track wird nur aufgerufen, wenn der Browser den Track wirklich „abspielt“ (Codec, SDP, ICE müssen passen).
-- Fehleranalyse: Immer Backend-Logs, Browser-Konsole und SDP-Inhalte prüfen.
+
+- Die Kamera kann immer nur von einem Client gleichzeitig gestreamt werden.
+- Für parallele Tests kann eine Videodatei oder der DummyVideoStreamTrack als Quelle genutzt werden.
+- Die wichtigsten Einstellungen (Kameraquelle, Port) findest du in `webrtc_server.py`.
+- Für Debugging: Backend-Logs und Browser-Konsole prüfen.
+
+---
+
+## Beispiel-Befehle
+
+- Kamera-Stream starten:  
+  ```bash
+  python webrtc_server.py
+  ```
+- Testskript ausführen (optional):  
+  ```bash
+  python test_webrtc_server.py
+  ```
+
+---
+
+Passe die README bei Bedarf an deine Infrastruktur und Kameraquelle an!
