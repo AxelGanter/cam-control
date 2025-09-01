@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Name=Cam Control
+GenericName=Camera Control with WebRTC
+Comment=Startet WebRTC-Server und Webserver für Kamera-Kontrolle
+Exec=/home/ag/development/fun/cam-control/start_cam_control.sh
+Icon=camera-video
+Path=/home/ag/development/fun/cam-control
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Network;
+StartupNotify=true
+MimeType=video/webm;video/mp4;
+Keywords=camera;video;webrtc;streaming;

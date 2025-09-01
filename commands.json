@@ -40,7 +40,19 @@
     "command": "gphoto2 --set-config /main/imgsettings/iso=4"
   },
   {
+    "name": "ISO = 1600",
+    "command": "gphoto2 --set-config /main/imgsettings/iso=5"
+  },
+  {
     "name": "Testausgabe",
     "command": "echo 'Hello World'"
+  },
+  {
+    "name": "Starte Sport",
+    "command": "/home/ag/development/fun/Deteccao_obj_MediaPipe_Python/.venv/bin/python /home/ag/development/fun/Deteccao_obj_MediaPipe_Python/1_jumping_counter/main.py\n"
+  },
+  {
+    "name": "Ende Sport",
+    "command": "pkill -f '/home/ag/development/fun/Deteccao_obj_MediaPipe_Python/.venv/bin/python /home/ag/development/fun/Deteccao_obj_MediaPipe_Python/1_jumping_counter/main.py'"
   }
 ]
